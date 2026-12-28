@@ -51,7 +51,10 @@ app.post('/tasks', validateTaskMiddleware, async (req, res) => {
 
   console.log(task);
 
-  return res.status(201).json({message: "New task created!"});
+  return res.status(201).json({
+    message: "New task created!",
+    redirectUrl:"/tasks"
+  });
 
 });
 
@@ -128,7 +131,7 @@ app.put('/tasks/:id', async (req, res) => {
       if(status.trim() === task.status) {
         return res.status(400).json({message: "Please select a valid status and then try again"});
       }
-      if(((status.trim() === 'In-progress')&& (task.status === 'Pending')) || ((status.trim() === 'Completed')&&(tasks.status === 'In-progress'))) {
+      if(((status.trim() === 'in-progress')&& (task.status === 'pending')) || ((status.trim() === 'completed')&&(task.status === 'in-progress'))) {
         const task = await prisma.task.update({
           where: {
             id: id
@@ -146,10 +149,10 @@ app.put('/tasks/:id', async (req, res) => {
     }
     const tasks = await prisma.task.findMany();
     if ((title !== undefined) || (description!==undefined) || (priority!== undefined) || (status!==undefined)) {
-      console.log(tasks);
+      // console.log(tasks);
       return res.status(200).json({message: "Task successfully updated"});
     } else {
-      console.log(tasks);
+      // console.log(tasks);
       return res.status(400).json({message: "400 Bad request"})
     }
   } else {

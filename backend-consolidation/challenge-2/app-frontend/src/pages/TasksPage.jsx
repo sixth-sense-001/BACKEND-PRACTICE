@@ -26,7 +26,6 @@ const TasksPage = () => {
         }
         fetchData();
     }, []);
-
     return (
         <>
             <Navbar />
@@ -37,11 +36,10 @@ const TasksPage = () => {
                         ? <p>{error}</p>
                         : tasks.length === 0
                             ? <p>No tasks available, please create a task.</p>
-                            : tasks.map((task, index) => <TaskCard key={task.id} task={task} number={index+1}/>)
-            }
-            {/*Link to test the task form */}
-            <Link to="/taskform">Task form</Link>
-        </>
+                            : tasks.map((task, index) => <TaskCard key={task.id} task={task} number={index + 1} />)
+            } 
+            <Link to="/task/new">Create task</Link>
+        </>           
     );
 }
 

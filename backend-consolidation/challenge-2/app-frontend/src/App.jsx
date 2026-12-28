@@ -5,7 +5,7 @@ import SignupPage from "./pages/SignupPage.jsx";
 import WelcomePage from "./pages/WelcomePage.jsx";
 import TasksPage from "./pages/TasksPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import CreateTaskPage from "./pages/CreateTaskPage.jsx";
+import CreateTaskPage from "./pages/CreateTasksPage.jsx";
 import EditTaskPage from "./pages/EditTaskPage.jsx";
 
 const App = () => {
@@ -16,7 +16,7 @@ const App = () => {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/tasks" element={<TasksPage />} />
-      <Route path="/task/new" element={<CreateTaskPage />} />
+      <Route path="/tasks/new" element={<CreateTaskPage />} />
       <Route path="/task/:id/edit" element={<EditTaskPage />}/>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

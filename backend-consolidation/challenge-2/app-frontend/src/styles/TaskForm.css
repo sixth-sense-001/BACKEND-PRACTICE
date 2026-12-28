@@ -109,3 +109,9 @@
 .remove-message {
     opacity: 0
 }
+.success-message {
+    color: rgb(0, 197, 0)
+}
+.error-message {
+    color: red
+}

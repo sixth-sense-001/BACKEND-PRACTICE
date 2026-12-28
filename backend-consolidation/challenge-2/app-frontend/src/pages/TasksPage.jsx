@@ -51,7 +51,7 @@ const TasksPage = () => {
         ))
       )}
 
-      <Link to="/task/new">Create task</Link>
+      <Link to="/tasks/new">Create task</Link>
     </>
   );
 };

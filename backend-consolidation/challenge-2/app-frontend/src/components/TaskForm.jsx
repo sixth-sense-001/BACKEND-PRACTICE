@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import "../styles/TaskForm.css";
 
@@ -7,6 +8,7 @@ const TaskForm = ({ onCreateTask }) => {
     description: "",
     priority: "medium",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -17,29 +19,34 @@ const TaskForm = ({ onCreateTask }) => {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
+
     setFormData((prevData) => ({
       ...prevData,
       [name]: value,
     }));
-    console.log(value);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setSuccessMessage("");
     setErrorMessage("");
     setIsSubmitting(true);
+
     try {
       await onCreateTask(formData);
+
       setSuccessMessage("Task successfully created!");
+
       setFormData({
         title: "",
         description: "",
         priority: "medium",
       });
+
       setTimeout(() => {
-        document.querySelector('.response-message').classList.add('remove-message');
-      },2000);
+        document.querySelector(".response-message")?.classList.add("remove-message");
+      }, 2000);
     } catch (error) {
       console.log(error);
       setErrorMessage(error.message);
@@ -47,6 +54,7 @@ const TaskForm = ({ onCreateTask }) => {
       setIsSubmitting(false);
     }
   };
+
   return (
     <>
       <form className="task-form" onSubmit={handleSubmit}>
@@ -59,7 +67,9 @@ const TaskForm = ({ onCreateTask }) => {
             <h5>Add a new task to your list</h5>
           </div>
         </div>
+
         <hr className="task-form-header-line" />
+
         <div className="task-form-title">
           <p>Title</p>
           <input
@@ -72,11 +82,10 @@ const TaskForm = ({ onCreateTask }) => {
             required
           />
         </div>
+
         <div className="task-form-description">
           <p>Description</p>
           <textarea
-            type="text"
-            size={50}
             rows={4}
             placeholder="    Add more details..."
             name="description"
@@ -85,6 +94,7 @@ const TaskForm = ({ onCreateTask }) => {
             required
           />
         </div>
+
         <div className="task-form-priority">
           <p>Priority</p>
           <select
@@ -97,6 +107,7 @@ const TaskForm = ({ onCreateTask }) => {
             <option value="high">High</option>
           </select>
         </div>
+
         <button
           type="submit"
           className="create-task-button"
@@ -104,14 +115,18 @@ const TaskForm = ({ onCreateTask }) => {
         >
           {isSubmitting ? "Creating task..." : "+ Create Task"}
         </button>
-        {
-          successMessage && 
-          <p className="success-message response-message">{successMessage}</p>
-        }
-        {
-          errorMessage && 
-          <p className="error-message response-message">{errorMessage}</p>
-        }
+
+        {successMessage && (
+          <p className="success-message response-message">
+            {successMessage}
+          </p>
+        )}
+
+        {errorMessage && (
+          <p className="error-message response-message">
+            {errorMessage}
+          </p>
+        )}
       </form>
     </>
   );
